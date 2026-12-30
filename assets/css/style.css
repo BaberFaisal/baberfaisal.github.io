@@ -1,24 +1,29 @@
 /* ==========================================================================
    Faisal Baber — Academic Homepage Stylesheet
-   Pure static CSS | Deep Navy Accent | Light & Dark Themes | WCAG AA+
+   Pure static CSS | Teal & Amber Palette | Light & Dark Themes | WCAG AA+
    ========================================================================== */
 
 :root {
-  --bg: #ffffff;
-  --surface: #f6f8fa;
-  --surface-hover: #eef2f6;
-  --text: #1c2128;
-  --text-muted: #4b5563;
-  --border: #d8dee4;
-  --accent: #1b365d;
-  --accent-hover: #12243f;
-  --accent-soft: #edf2f8;
-  --code-bg: #f3f5f8;
+  --bg: #f7f8f6;
+  --surface: #ffffff;
+  --surface-hover: #f0f5f4;
+  --text: #13262b;
+  --text-muted: #4a5d61;
+  --border: #d9e3e1;
+  --accent: #0e6672;
+  --accent-hover: #094a53;
+  --accent-soft: #e2f1f0;
+  --warm: #a8481a;
+  --warm-soft: #fbeee4;
+  --code-bg: #f1f5f4;
   --success: #166534;
-  --badge-bg: #e8eef5;
-  --badge-text: #1b365d;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-  --max-width: 800px;
+  --badge-bg: #e2f1f0;
+  --badge-text: #0b545e;
+  --hero-grad: linear-gradient(135deg, #e3f2f0 0%, #f4f7f2 55%, #fbeee4 100%);
+  --ring-grad: linear-gradient(135deg, #0e6672, #2fa39a 50%, #e08a4f);
+  --header-bg: rgba(247, 248, 246, 0.88);
+  --shadow: 0 1px 3px rgba(14, 50, 56, 0.07), 0 4px 14px rgba(14, 50, 56, 0.05);
+  --max-width: 860px;
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -27,39 +32,49 @@
 /* System dark preference fallback before JS runs */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f1419;
-    --surface: #171e26;
-    --surface-hover: #1f2934;
-    --text: #e6edf3;
-    --text-muted: #9aa7b4;
-    --border: #2c3642;
-    --accent: #7cb3f0;
-    --accent-hover: #a5cdf7;
-    --accent-soft: #1a2736;
-    --code-bg: #141b23;
+    --bg: #0c1a1d;
+    --surface: #12262a;
+    --surface-hover: #183238;
+    --text: #e4efed;
+    --text-muted: #9bb3b1;
+    --border: #22403f;
+    --accent: #5ccfc3;
+    --accent-hover: #8de2d9;
+    --accent-soft: #143a3b;
+    --warm: #f2a66b;
+    --warm-soft: #3a2618;
+    --code-bg: #0f2124;
     --success: #4ade80;
-    --badge-bg: #1c2b3c;
-    --badge-text: #a5cdf7;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --badge-bg: #163c3d;
+    --badge-text: #9be6dd;
+    --hero-grad: linear-gradient(135deg, #12302f 0%, #11272b 55%, #2b2219 100%);
+    --ring-grad: linear-gradient(135deg, #5ccfc3, #2fa39a 50%, #f2a66b);
+    --header-bg: rgba(12, 26, 29, 0.88);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
   }
 }
 
 /* Explicit dark theme override via toggle */
 :root[data-theme="dark"] {
-  --bg: #0f1419;
-  --surface: #171e26;
-  --surface-hover: #1f2934;
-  --text: #e6edf3;
-  --text-muted: #9aa7b4;
-  --border: #2c3642;
-  --accent: #7cb3f0;
-  --accent-hover: #a5cdf7;
-  --accent-soft: #1a2736;
-  --code-bg: #141b23;
+  --bg: #0c1a1d;
+  --surface: #12262a;
+  --surface-hover: #183238;
+  --text: #e4efed;
+  --text-muted: #9bb3b1;
+  --border: #22403f;
+  --accent: #5ccfc3;
+  --accent-hover: #8de2d9;
+  --accent-soft: #143a3b;
+  --warm: #f2a66b;
+  --warm-soft: #3a2618;
+  --code-bg: #0f2124;
   --success: #4ade80;
-  --badge-bg: #1c2b3c;
-  --badge-text: #a5cdf7;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --badge-bg: #163c3d;
+  --badge-text: #9be6dd;
+  --hero-grad: linear-gradient(135deg, #12302f 0%, #11272b 55%, #2b2219 100%);
+  --ring-grad: linear-gradient(135deg, #5ccfc3, #2fa39a 50%, #f2a66b);
+  --header-bg: rgba(12, 26, 29, 0.88);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
 /* ---------- Reset & Base ---------- */
@@ -802,4 +817,148 @@ details.bibtex[open] summary {
     color: #000000;
     text-decoration: none;
   }
+}
+
+/* ==========================================================================
+   Colour & polish layer (teal + amber)
+   ========================================================================== */
+.site-header {
+  background: var(--header-bg);
+  -webkit-backdrop-filter: saturate(160%) blur(10px);
+  backdrop-filter: saturate(160%) blur(10px);
+}
+
+.site-header::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--ring-grad);
+}
+
+.site-brand { color: var(--accent); letter-spacing: -0.01em; }
+.site-brand:hover { color: var(--accent-hover); }
+
+.nav-links a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* Hero banner */
+.hero {
+  background: var(--hero-grad);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+  align-items: center;
+}
+
+.headshot-wrap {
+  width: 168px;
+  height: 168px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--ring-grad);
+  box-shadow: 0 6px 20px rgba(14, 102, 114, 0.22);
+}
+
+.headshot {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--surface);
+  object-fit: cover;
+}
+
+.hero-meta h1 { color: var(--text); }
+.hero-title { color: var(--accent); font-weight: 600; }
+
+.profile-link { background: var(--surface); }
+.profile-link:hover { box-shadow: var(--shadow); }
+
+/* Section headings with gradient underline */
+h2 {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 56px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ring-grad);
+}
+
+h1 { color: var(--text); }
+
+/* Tags */
+.tag {
+  border: 1px solid transparent;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.tag:nth-child(even) {
+  color: var(--warm);
+  background: var(--warm-soft);
+}
+.tag:hover { border-color: currentColor; transform: translateY(-1px); }
+
+/* News */
+.news-date { color: var(--warm); }
+
+/* Cards */
+.card {
+  border-radius: 12px;
+  border-top: 3px solid var(--accent);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(14, 50, 56, 0.1);
+}
+.card-grid > .card:nth-child(even) { border-top-color: var(--warm); }
+
+.status-pill {
+  background: var(--warm-soft);
+  color: var(--warm);
+}
+
+.pub-item { padding-left: 0.9rem; border-left: 3px solid transparent; transition: border-color 0.15s ease; }
+.pub-item:hover { border-left-color: var(--accent); }
+
+.cv-entry-title { color: var(--text); }
+.cv-entry-date { color: var(--warm); font-weight: 600; }
+
+.math-display { background: var(--accent-soft); border-radius: 0 6px 6px 0; }
+
+.btn-primary { color: #ffffff; }
+.btn-primary:hover { color: #ffffff; }
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-primary:hover { color: #0c1a1d; }
+
+/* Footer */
+.site-footer {
+  background: var(--surface);
+  border-top: 3px solid transparent;
+  border-image: var(--ring-grad) 1;
+}
+
+@media (max-width: 680px) {
+  .hero { padding: 1.4rem; }
+  .headshot-wrap { width: 132px; height: 132px; }
+}
+
+@media print {
+  .hero { background: none; border: none; box-shadow: none; padding: 0; }
+  .site-header::before, h2::after { display: none; }
+}
+
+/* Fix: .container padding was overriding main's vertical padding */
+main.container {
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
 }
