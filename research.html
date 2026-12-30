@@ -42,7 +42,6 @@
             <li><a href="research.html" aria-current="page">Research</a></li>
             <li><a href="publications.html">Publications</a></li>
             <li><a href="teaching.html">Teaching</a></li>
-            <li><a href="cv.html">CV</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
@@ -56,74 +55,30 @@
 
   <main id="main" class="container">
     <h1>Research</h1>
-    <p class="lead">
-      Faisal Baber’s research combines mathematical rigor with empirical machine learning to study reliability, generalization, and uncertainty in complex systems—from large language model–augmented recommendation pipelines to atomistic screening of novel materials and uncertain differential equations on curved spaces.
-    </p>
+    <p class="lead">Faisal Baber's research combines mathematics and machine learning to study reliability and uncertainty in complex systems.</p>
 
-    <section aria-labelledby="themes-heading">
-      <h2 id="themes-heading">Research Themes</h2>
-      <div class="card-grid">
-        <!-- THEME 1 -->
-        <article class="card">
-          <span class="status-pill">Preprint &bull; Intended for Submission</span>
-          <h3>Hallucination Detection &amp; Mitigation in LLM-Augmented Recommender Systems</h3>
-          <p class="card-meta">Laboratory for Models and Methods of Computational Pragmatics, HSE University &bull; Supervisor: Prof. Dmitry I. Ignatov</p>
-          <p>
-            When large language models such as Mistral-7B-Instruct synthesize user profiles for graph-based recommenders (LightGCN), factual hallucinations distort downstream recommendations. HAFAR introduces a three-gate claim verification framework classifying profile claims into supported, contradicted, unverifiable, and label-unstable categories with a user-level hallucination score. On MovieLens-1M, 25.9% of generated claims contradicted user histories—raising popularity bias by 3.6% and reducing long-tail coverage by 33.1% (0.0768 to 0.0514); HAFAR removed 91.3% of that popularity increase and restored coverage to 0.0769 without degrading ranking accuracy.
-          </p>
-          <div class="btn-row">
-            <a class="btn" href="https://arxiv.org/abs/2612.05834" target="_blank" rel="noopener noreferrer">arXiv:2612.05834</a>
-            <a class="btn" href="https://github.com/BaberFaisal/Hallucination-Aware-Filtering-for-LLM-Augmented-Recommender-Systems" target="_blank" rel="noopener noreferrer">Code (GitHub)</a>
-            <a class="btn" href="publications.html#hafar-2026">Citation &amp; BibTeX</a>
-          </div>
-        </article>
+    <div class="card-grid">
+      <article class="card">
+        <h3>Hallucinations in LLM-Augmented Recommender Systems</h3>
+        <p class="card-meta">HSE University &bull; with Prof. Dmitry I. Ignatov</p>
+        <p>When LLMs write user profiles for recommenders, false claims in those profiles bias the recommendations. HAFAR detects and filters these hallucinated claims, reducing popularity bias and restoring long-tail coverage without hurting accuracy.</p>
+        <div class="btn-row"><a class="btn" href="https://arxiv.org/abs/2612.05834" target="_blank" rel="noopener noreferrer">Paper</a></div>
+      </article>
 
-        <!-- THEME 2 -->
-        <article class="card">
-          <span class="status-pill">Preprint &bull; ML Experiments Completed</span>
-          <h3>Scientific Machine Learning for Materials Discovery</h3>
-          <p class="card-meta">Lab for Industry-Oriented Computational Discovery, Skoltech &bull; Supervisor: Prof. Alexander G. Kvashnin</p>
-          <p>
-            This work accelerates high-throughput screening of equimolar and non-equimolar high-entropy carbides by fine-tuning the MACE foundation interatomic potential on 3,050 carbide configurations. The fine-tuned model reached $1.40\,\text{meV/atom}$ energy error on a blind test of 153 structures and $1.70\,\text{meV/atom}$ on the 353-configuration internal test set ($2.4\times$ lower than a scratch-trained Deep Potential baseline at $4.06\,\text{meV/atom}$). Screening 57 six-metal combinations yielded 7,581 points (83.1% duplicates) and identified tantalum and zirconium carbides as top stable candidates.
-          </p>
-          <div class="btn-row">
-            <a class="btn" href="https://arxiv.org/abs/2611.25127" target="_blank" rel="noopener noreferrer">arXiv:2611.25127</a>
-            <span class="btn btn-disabled" aria-disabled="true">Code [TBD]</span>
-            <a class="btn" href="publications.html#hec-2026">Citation &amp; BibTeX</a>
-          </div>
-        </article>
+      <article class="card">
+        <h3>Machine Learning for Materials Discovery</h3>
+        <p class="card-meta">Skoltech &bull; with Prof. Alexander G. Kvashnin</p>
+        <p>Fine-tuning machine-learning interatomic potentials to screen high-entropy carbides quickly and accurately, identifying the most stable candidate compositions.</p>
+        <div class="btn-row"><a class="btn" href="https://arxiv.org/abs/2611.25127" target="_blank" rel="noopener noreferrer">Paper</a></div>
+      </article>
 
-        <!-- THEME 3 -->
-        <article class="card">
-          <span class="status-pill">B.Sc. Thesis &bull; Conference Talk</span>
-          <h3>Uncertain Differential Equations on Riemannian Manifolds</h3>
-          <p class="card-meta">Department of Mathematics, Sukkur IBA University &bull; Supervisor: Dr. Javed Hussain</p>
-          <p>
-            Developed from uncertainty theory, this work extends Liu processes, stopping times, and local martingales from Euclidean spaces to curved Riemannian manifolds $(M, g)$. It establishes existence and uniqueness theorems for solutions of uncertain differential equations driven by canonical Liu processes $C_t$ on manifolds:
-          </p>
-          <div class="math-display">
-            $$dX_t = f(t, X_t)\,dt + g(t, X_t)\,dC_t \quad \text{on } (M, g)$$
-          </div>
-          <div class="btn-row">
-            <a class="btn" href="publications.html#bsc-thesis-2023">Thesis Details &amp; BibTeX</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section aria-labelledby="talks-heading">
-      <h2 id="talks-heading">Presentations</h2>
-      <ul class="news-list">
-        <li class="news-item">
-          <span class="news-date">Jul 2025</span>
-          <span><strong>Frequent Itemsets and Sequences for Time Series Analysis.</strong> Online talk at the Laboratory Seminar, HSE University, Moscow, Russia.</span>
-        </li>
-        <li class="news-item">
-          <span class="news-date">Sep 2023</span>
-          <span><strong>On Liu Processes and Uncertain Differential Equations on Riemannian Manifolds.</strong> B.Sc. Thesis Presentation, International Scientific Research Conference.</span>
-        </li>
-      </ul>
-    </section>
+      <article class="card">
+        <h3>Uncertain Differential Equations on Manifolds</h3>
+        <p class="card-meta">Sukkur IBA University &bull; with Dr. Javed Hussain</p>
+        <p>Extending Liu processes and uncertain differential equations from Euclidean space to Riemannian manifolds, with existence and uniqueness results for</p>
+        <div class="math-display">$$dX_t = f(t, X_t)\,dt + g(t, X_t)\,dC_t \quad \text{on } (M, g)$$</div>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
